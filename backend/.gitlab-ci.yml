@@ -1,0 +1,19 @@
+stages:
+- deploy
+
+deploy-worker:
+    image: node:lts
+    stage: deploy
+    environment: production
+    before_script:
+      - cd backend
+      # install dependencies
+      - npm ci
+    script:
+      - npm run deploy
+    rules:
+      # This rule triggers this job after any push to the default branch with backend changes
+      - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+        changes:
+          - backend/*
+

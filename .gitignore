@@ -1,0 +1,58 @@
+# ==========================================
+# C++ & C Compiler Data
+# ==========================================
+*.o
+*.obj
+*.out
+*.app
+*.gch
+*.pch
+*.lib
+*.a
+*.so
+*.dll
+*.dylib
+
+# ==========================================
+# ESP32 Build Files
+# ==========================================
+*.bin
+*.elf
+*.hex
+*.map
+
+# ==========================================
+# PlatformIO Build Files
+# ==========================================
+.pio/
+.pioenvs/
+.piolibdeps/
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# Arduino IDE Build Files
+# ==========================================
+build/
+*.ino.bin
+*.ino.hex
+*.ino.elf
+
+# ==========================================
+# General System Files
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Ignore Editor Settings
+.vscode/
+.devcontainer/
+
+node_modules/
+worktrees

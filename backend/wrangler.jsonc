@@ -1,0 +1,30 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "iot-backend",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-04-29",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"vars": {
+		"DEBUG": "true",
+		"NODE_ENV": "development",
+		"LORIOT_DOWNLINK_URL": "https://iotnet.teracom.dk/1/rest",
+		"LORIOT_APP_ID": "BE7A16A0",
+		"LORIOT_DEVICE_EUI": "0004A30B01103639",
+		"LORIOT_PORT": "1",
+		"LORIOT_CONFIRMED": "false",
+		"LORIOT_PRIORITY": "2"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "iot-db",
+			"database_id": "d8c7c495-794b-4ef2-930a-891ed60f53f3"
+		}
+	]
+}

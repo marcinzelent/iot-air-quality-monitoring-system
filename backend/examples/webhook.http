@@ -1,0 +1,77 @@
+# Gateway Webhook - single window
+# Payload: room 1, CO₂ 1200 ppm, 23°C, 45% humidity, 80% battery, window 1 at 45°
+# Set @token to the value of WEBHOOK_AUTH_TOKEN from your .dev.vars
+
+@baseUrl = http://localhost:8787
+@token = your-webhook-auth-token
+
+POST {{baseUrl}}/api/gateway/webhook
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cmd": "rx",
+  "seqno": 1,
+  "EUI": "0004A30B0110CCA1",
+  "ts": 1746403200000,
+  "fcnt": 0,
+  "port": 1,
+  "freq": 867700000,
+  "rssi": -110,
+  "snr": -5,
+  "toa": 1155,
+  "dr": "SF12 BW125 4/5",
+  "ack": false,
+  "bat": 80,
+  "offline": false,
+  "confirmed": false,
+  "devaddr": "01020304",
+  "data": "0104b0492d500001012d"
+}
+
+###
+
+# Gateway Webhook - two windows
+# Payload: room 2, CO₂ 900 ppm, 21°C, 50% humidity, 90% battery, window 1 at 20°, window 2 at 60°
+
+POST {{baseUrl}}/api/gateway/webhook
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cmd": "rx",
+  "seqno": 2,
+  "EUI": "0004A30B0110CCA1",
+  "ts": 1746403260000,
+  "fcnt": 1,
+  "port": 1,
+  "freq": 867700000,
+  "rssi": -108,
+  "snr": -3,
+  "toa": 1155,
+  "dr": "SF12 BW125 4/5",
+  "ack": false,
+  "bat": 90,
+  "offline": false,
+  "confirmed": false,
+  "devaddr": "01020304",
+  "data": "020384475a5a0002011401023c"
+}
+
+###
+
+# Gateway Webhook - txd acknowledgement (should be silently ignored with 200 OK)
+
+POST {{baseUrl}}/api/gateway/webhook
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "cmd": "txd",
+  "EUI": "0004A30B0110CCA1",
+  "ts": 1746403320000,
+  "fcnt": 2,
+  "port": 1,
+  "ack": false,
+  "data": "2d"
+}
